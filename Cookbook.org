@@ -1,5 +1,5 @@
 
-*** Remove gif image or ad elements
+*** Remove gifs or ad elements
 
 #+begin_src yaml
     filters:
