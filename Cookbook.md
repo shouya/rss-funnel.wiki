@@ -34,7 +34,7 @@ filters:
           }
 ```
 
-Note you need to supply `?source=http://your-domain.com/feed.xml` in the query string.
+Note you need to supply `?source=http://your-domain.com/feed.xml` in the query string if you omit the `source` field in the endpoint definition.
 
 ## Scan for magnet links and put into enclosure
 
