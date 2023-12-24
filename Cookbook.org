@@ -8,6 +8,19 @@
           - ".ad, .banner"
 #+end_src
 
+*** Hacker News top links
+
+#+begin_src yaml
+  - path: /hn-best.xml
+    source: https://news.ycombinator.com/best
+    note: Hacker News Top Links
+    filters:
+      - split:
+          title_selector: ".titleline > a"
+          link_selector: ".titleline > a"
+          description_selector: "tr.athing + tr"
+#+end_src
+
 *** Scan for magnet links and put into enclosure
 
 #+begin_src yaml
