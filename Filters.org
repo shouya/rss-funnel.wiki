@@ -7,10 +7,11 @@ Configuration type: Object
 
 Properties:
 
-- timeout (optional, Duration): The timeout in each individual request. You can specify a string value like =20s= ([[https://docs.rs/duration-str/latest/duration_str/index.html][supported formats]]). Default to 10 seconds.
 - parallelism (optional, number): The number of parallel requests to make. Default to =20=.
 - simplify (optional, boolean): Whether to simplify the HTML using [[https://github.com/kumabook/readability][readability]]. Default to =false=.
 - append_mode (optional, boolean): Whether to *append* the full text to the existing content. If not, the content is *replaced* with the full text. Default to =false=.
+- keep_element (optional, string): Specify a selector to only keep the given element in the HTML.
+- client (optional, [[Client config]]): you can specify special http settings for the request like setting Cookies or User-Agent.
 
 *** Simplify HTML (=simplify_html=)
 
