@@ -69,3 +69,28 @@ filters:
         return post;
       }
 ```
+
+## Subreddits post listing with comments
+
+```
+  - path: /reddit-comments.xml
+    source: https://www.reddit.com/r/selfhosted.rss
+    filters:
+      - js: |
+          function modify_post(feed, post) {
+            const comment_regex = /<a\b[^>]*href="(?<url>[^"]+)"[^>]*>\[comments\]<\/a>/;
+            const match = comment_regex.exec(post.content.value);
+            if (match === null) {
+              return post;
+            }
+            // redirect to old reddit
+            const url = match.groups.url.replace(/www\.reddit\.com/, "old.reddit.com");
+            post.links[0].href = url;
+            return post;
+          }
+      - full_text:
+          keep_element: .nestedlisting
+          append_mode: true
+```
+
+Note that you can leave out the `source` field and supply any reddit's official rss via the `?source=` parameter. e.g. http://example.com/reddit-comments.xml?source=https://old.reddit.com/r/selfhosted/top/.rss.
