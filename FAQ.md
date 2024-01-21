@@ -4,7 +4,7 @@ I use the [rss preview](https://github.com/aureliendavid/rsspreview) extension. 
 
 ### Full-text doesn't work for my RSS reader
 
-The full text is fetched into the [description](https://docs.rs/rss/latest/rss/struct.Item.html#structfield.description) field of an RSS item. However, if the [content](https://docs.rs/rss/latest/rss/struct.Item.html#structfield.content) field is present the RSS reader may render what's in it instead. To fix this, you can mask out the `content` field using a JS filter or replace it with the `description` field:
+The full text is fetched into the [description](https://docs.rs/rss/latest/rss/struct.Item.html#structfield.description) field of an RSS item. However, if the [content](https://docs.rs/rss/latest/rss/struct.Item.html#structfield.content) field is present some RSS reader may render what's in `content` instead. To fix this, you can mask out the `content` field using a JS filter or replace it with the `description` field:
 
 ```
       - js: |
