@@ -2,3 +2,14 @@
 
 I use the [rss preview](https://github.com/aureliendavid/rsspreview) extension. It shows a preview when visiting the feed's url.
 
+### Full-text doesn't work for my RSS reader
+
+The full text is fetched into the [description](https://docs.rs/rss/latest/rss/struct.Item.html#structfield.description) field of an RSS item. However, if the [content](https://docs.rs/rss/latest/rss/struct.Item.html#structfield.content) field is present the RSS reader may render what's in it instead. To fix this, you can mask out the `content` field using a JS filter:
+
+```
+      - js: |
+          function modify_post(feed, post) {
+            post.content = post.description;
+            return post;
+          }
+```
