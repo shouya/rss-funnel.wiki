@@ -1,0 +1,32 @@
+Starting from version 0.0.4. There is a custom set of DOM API accessible in the JS runtime. The DOM API can be used to query and manipulate feed's description which is often in html format.
+
+Full API list:
+
+```typescript
+class DOM {
+    constructor(html_document: string);
+    static parse_fragment(html_fragment: string): DOM;
+    static parse_document(html_document: string): DOM;
+    
+    to_html(): string;
+    select(css_selector: string): Node[];
+}
+
+class Node {
+    attrs(): { [key: string]: string };
+    attr(attr_name: string): string?;
+    set_attr(attr_name: string, attr_value: string): void;
+    unset_attr(attr_name: string): void;
+
+    tag_name(): string;
+
+    inner_text(): string;
+    inner_html(): string;
+    outer_html(): string;
+    set_inner_text(text: string): void;
+    set_inner_html(fragment: string): void;
+    set_outer_html(fragment: string): void;
+
+    select(css_selector: string): Node[];
+}
+```
