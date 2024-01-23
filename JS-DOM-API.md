@@ -27,6 +27,8 @@ class Node {
     set_inner_html(fragment: string): void;
     set_outer_html(fragment: string): void;
 
+    children(): Node[];
+
     select(css_selector: string): Node[];
 }
 ```
