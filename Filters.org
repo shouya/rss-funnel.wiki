@@ -67,6 +67,38 @@ Operations:
     - =from= (string): The regular expression to match. Use =(?<name>...)= for named capture groups.
     - =to= (string): The replacement. Use =$name= to refer to the named captured groups. Or use =$1=, =$2=, etc. to refer to the groups by index.
 
+
+*** Keep_only/Discard Posts Filter (=keep_only= / =discard=)
+
+The keep_only/discard filter enables users to selectively retain or discard posts based on specified keywords or patterns.
+Configuration Type: Object
+
+- field: (Optional, Enum) One of =title=, =description=, or =any= (default: =any=). If =any= is chosen, the filter applies to both the title and description of a post.
+- matches: (String or List of Strings) Regular expressions to match in the selected =field= of a post.
+- contains: (String or List of Strings) Plain strings to identify in the selected =field= of a post.
+- case_sensitive: (Optional, Boolean) Specifies whether the matching should be case-sensitive or not (default: false).
+
+For simple matching of non-regex keywords across any fields, users can directly specify the string or a list of strings as a short-hand.
+Example:
+
+```yaml
+- path: /show-or-ask-hn.xml
+  source: https://news.ycombinator.com/rss
+  filters:
+    - discard:
+        - crypto
+        - blockchain
+    - discard: openai
+    - keep_only:
+        field: title
+        matches:
+          - ^Show HN:.*
+          - ^Ask HN:.*
+        case_sensitive: true
+```
+
+This example demonstrates discarding posts containing the keywords "crypto" and "blockchain" while keeping only those with titles starts with "Show HN:" or "Ask HN:".
+
 *** JS (=js=)
 
 This filter allows you to run arbitrary JS code to transform the articles. The JS runtime is built upon Fabrice Bellard's [[https://bellard.org/quickjs/][QuickJS]] (via [[https://github.com/DelSkayn/rquickjs][rquickjs]] lib).
