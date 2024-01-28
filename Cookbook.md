@@ -72,7 +72,7 @@ filters:
 
 ## Subreddits post listing with comments
 
-```
+```yaml
   - path: /reddit-comments.xml
     source: https://www.reddit.com/r/selfhosted.rss
     filters:
