@@ -1,3 +1,5 @@
+/NOTE: Rss-funnel is under fast development. This document describes the filters up-to-date with the code in latest =master= branch. The description here may not fully align with the latest released version./
+
 
 *** Full Text (=full_text=)
 
