@@ -73,12 +73,13 @@ Operations:
 *** Keep_only/Discard Posts Filter (=keep_only= / =discard=)
 
 The keep_only/discard filter enables users to selectively retain or discard posts based on specified keywords or patterns.
+
 Configuration Type: Object
 
-- field: (Optional, Enum) One of =title=, =description=, or =any= (default: =any=). If =any= is chosen, the filter applies to both the title and description of a post.
-- matches: (String or List of Strings) Regular expressions to match in the selected =field= of a post.
-- contains: (String or List of Strings) Plain strings to identify in the selected =field= of a post.
-- case_sensitive: (Optional, Boolean) Specifies whether the matching should be case-sensitive or not (default: false).
+- field (optional, enum): One of =title=, =description=, or =any= (default: =any=). If =any= is chosen, the filter applies to both the title and description of a post.
+- matches (string, or a list of strings): Regular expressions to match in the selected =field= of a post.
+- contains (string, or a list of strings): Plain strings to identify in the selected =field= of a post.
+- case_sensitive (optional, boolean): Specifies whether the matching should be case-sensitive or not (default: false).
 
 For simple matching of non-regex keywords across any fields, users can directly specify the string or a list of strings as a short-hand.
 Example:
@@ -100,6 +101,16 @@ Example:
 ```
 
 This example demonstrates discarding posts containing the keywords "crypto" and "blockchain" while keeping only those with titles starts with "Show HN:" or "Ask HN:".
+
+*** Highlighter (=highlight=)
+
+Highlight matching keywords or any regular expression patterns in the posts' description.
+
+Configuration Type: Object
+
+- keywords (optional, list of strings): A list of literal strings to match on. Either =keywords= or =patterns= must be specified.
+- patterns (optional, list of strings): A list of regular expressions. Either =keywords= or =patterns= must be specified.
+- bg_color (optional, string): The background color to the highlighted text (default: "#ffff00")
 
 *** JS (=js=)
 
