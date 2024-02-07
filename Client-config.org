@@ -12,3 +12,4 @@ Here are all the fields you can use:
 - accept (optional, String)
 - referer (optional, String)
 - set_cookie (optional, String)
+- assume_content_type (optional, String): assume the server returns this content_type. Useful for feeds whose server returns wrong content_type that prevents correct parsing.
