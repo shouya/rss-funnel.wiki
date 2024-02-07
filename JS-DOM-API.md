@@ -18,7 +18,8 @@ class Node {
     set_attr(attr_name: string, attr_value: string): void;
     unset_attr(attr_name: string): void;
 
-    tag_name(): string;
+    node_type(): "text" | "element" | "other";
+    tag_name(): string?; // return null if not an element.
 
     inner_text(): string;
     inner_html(): string;
@@ -27,6 +28,11 @@ class Node {
     set_inner_html(fragment: string): void;
     set_outer_html(fragment: string): void;
 
+    destroy(): void;
+
+    previous_sibling(): Node?;
+    next_sibling(): Node?;
+    parent(): Node?;
     children(): Node[];
 
     select(css_selector: string): Node[];
