@@ -1,7 +1,8 @@
 There are two places a request needs to be made to the remote servers:
 
 - the initial fetch of the =source=
-- in certain filters like =full_text=
+- in the =full_text= filter
+- in the =merge_feed= filter
 
 You may want to specify certain http config for these requests. You have to specify these config through the =client= field.
 
