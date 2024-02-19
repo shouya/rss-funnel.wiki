@@ -1,4 +1,4 @@
-/NOTE: Rss-funnel is under fast development. This document describes the filters up-to-date with the code in latest =master= branch. The described features here may not fully align with that of the latest released version./
+/NOTE: Rss-funnel is under rapid development. This document attempts to describe the up-to-date filters with the code in latest =master= branch. The described features here may not fully align with that of the latest released version./
 
 
 *** Full Text (=full_text=)
