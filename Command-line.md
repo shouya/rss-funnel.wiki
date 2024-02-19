@@ -19,7 +19,11 @@ $ rss-funnel [OPTIONS] <SUBCOMMAND>
    - Starts the server with the specified configuration.
 
    **Server Configuration Options:**
+   
    - `--config`: Path to the server configuration file.
+   - `--watch`/`-w`: Watch the configuration file for changes.
+   - `--inspector-ui=false`: Disable the inspector UI.
+   
 
 2. **Test:**
 
