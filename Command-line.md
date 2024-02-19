@@ -20,7 +20,7 @@ $ rss-funnel [OPTIONS] <SUBCOMMAND>
 
    **Server Configuration Options:**
    
-   - `--config`: Path to the server configuration file.
+   - `--bind`/`-b`: Address to bind the server to. (Default: `127.0.0.1:4080`)
    - `--watch`/`-w`: Watch the configuration file and reload on changes.
    - `--inspector-ui=false`: Disable the inspector UI.
    
@@ -34,7 +34,7 @@ $ rss-funnel [OPTIONS] <SUBCOMMAND>
    - Tests the specified endpoint with the given configuration options.
 
    **Test Configuration Options:**
-   - `--config`: Path to the test configuration file.
+   
    - `--source`: Source URL for the endpoint.
    - `--limit_filters`: Limit the first N filter steps to run.
    - `--limit_posts`: Limit the number of items in the feed.
