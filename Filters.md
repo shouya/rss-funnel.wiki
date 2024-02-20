@@ -12,7 +12,7 @@ Properties:
 - simplify (optional, boolean): Whether to simplify the HTML using [readability](https://github.com/kumabook/readability). Default to `false`.
 - append_mode (optional, boolean): Whether to **append** the full text to the existing content. If not, the content is **replaced** with the full text. Default to `false`.
 - keep_element (optional, string): Specify a selector to only keep the given element in the HTML.
-- client (optional, \[BROKEN LINK: Client config\]): you can specify special http settings for the request like setting Cookies or User-Agent.
+- client (optional, [Client config][Client config]): you can specify special http settings for the request like setting Cookies or User-Agent.
 
 ## Simplify HTML (`simplify_html`)
 
@@ -81,8 +81,7 @@ Configuration Type: Object
 
 For simple matching of non-regex keywords across any fields, users can directly specify the string or a list of strings as a short-hand. Example:
 
-\`\`\`yaml
-
+```yaml
 - path: /show-or-ask-hn.xml source: <https://news.ycombinator.com/rss> filters:
   - discard:
     - crypto
@@ -91,10 +90,8 @@ For simple matching of non-regex keywords across any fields, users can directly 
   - keep_only: field: title matches:
     - '<sup>Show</sup> HN:'
     - '<sup>Ask</sup> HN:'
-
     case_sensitive: true
-
-\`\`\`
+```
 
 This example demonstrates discarding posts containing the keywords "crypto" and "blockchain" while keeping only those with titles starts with "Show HN:" or "Ask HN:".
 
@@ -107,6 +104,33 @@ Configuration Type: Object
 - keywords (optional, list of strings): A list of literal strings to match on. Either `keywords` or `patterns` must be specified.
 - patterns (optional, list of strings): A list of regular expressions. Either `keywords` or `patterns` must be specified.
 - bg_color (optional, string): The background color to the highlighted text (default: "#ffff00")
+
+## Merge extra feed (`merge_feed`)
+
+Merge articles from other feeds into the current feed. This is useful for merging multiple feeds into one.
+
+Configuration type: Object or String
+
+- source (required, string): The URL of the feed to merge.
+- client (optional, [Client config][Client config]): you can specify special http settings for the request like setting Cookies or User-Agent.
+- filters: (optional, list of filters): The filters to apply to the merged feed. The filters are applied in the order specified.
+
+You can also specify the source as a string, in which case the source is the URL of the feed and no filters are applied.
+
+Here's an example of merging multiple feeds:
+
+``` yaml
+- path: /merge.xml
+  source: https://example.com/feed1.xml
+  filters:
+    - merge_feed: https://example.com/feed2.xml
+    - merge_feed: https://example.com/feed3.xml
+    - merge_feed:
+        source: https://example.com/feed4.xml
+        filters:
+          - remove_element:
+              - .ads
+```
 
 ## JS (`js`)
 
