@@ -10,8 +10,8 @@ Properties:
 
 - parallelism (optional, number): The number of parallel requests to make. Default to `20`.
 - simplify (optional, boolean): Whether to simplify the HTML using [readability](https://github.com/kumabook/readability). Default to `false`.
-- append<sub>mode</sub> (optional, boolean): Whether to **append** the full text to the existing content. If not, the content is **replaced** with the full text. Default to `false`.
-- keep<sub>element</sub> (optional, string): Specify a selector to only keep the given element in the HTML.
+- append_mode (optional, boolean): Whether to **append** the full text to the existing content. If not, the content is **replaced** with the full text. Default to `false`.
+- keep_element (optional, string): Specify a selector to only keep the given element in the HTML.
 - client (optional, \[BROKEN LINK: Client config\]): you can specify special http settings for the request like setting Cookies or User-Agent.
 
 ## Simplify HTML (`simplify_html`)
@@ -68,16 +68,16 @@ Operations:
     - `from` (string): The regular expression to match. Use `(?<name>...)` for named capture groups.
     - `to` (string): The replacement. Use `$name` to refer to the named captured groups. Or use `$1`, `$2`, etc. to refer to the groups by index.
 
-## Keep<sub>only</sub>/Discard Posts Filter (`keep_only` / `discard`)
+## Keep_only/Discard Posts Filter (`keep_only` / `discard`)
 
-The keep<sub>only</sub>/discard filter enables users to selectively retain or discard posts based on specified keywords or patterns.
+The keep_only/discard filter enables users to selectively retain or discard posts based on specified keywords or patterns.
 
 Configuration Type: Object
 
 - field (optional, enum): One of `title`, `description`, or `any` (default: `any`). If `any` is chosen, the filter applies to both the title and description of a post.
 - matches (string, or a list of strings): Regular expressions to match in the selected `field` of a post.
 - contains (string, or a list of strings): Plain strings to identify in the selected `field` of a post.
-- case<sub>sensitive</sub> (optional, boolean): Specifies whether the matching should be case-sensitive or not (default: false).
+- case_sensitive (optional, boolean): Specifies whether the matching should be case-sensitive or not (default: false).
 
 For simple matching of non-regex keywords across any fields, users can directly specify the string or a list of strings as a short-hand. Example:
 
@@ -88,11 +88,11 @@ For simple matching of non-regex keywords across any fields, users can directly 
     - crypto
     - blockchain
   - discard: openai
-  - keep<sub>only</sub>: field: title matches:
+  - keep_only: field: title matches:
     - '<sup>Show</sup> HN:'
     - '<sup>Ask</sup> HN:'
 
-    case<sub>sensitive</sub>: true
+    case_sensitive: true
 
 \`\`\`
 
@@ -106,7 +106,7 @@ Configuration Type: Object
 
 - keywords (optional, list of strings): A list of literal strings to match on. Either `keywords` or `patterns` must be specified.
 - patterns (optional, list of strings): A list of regular expressions. Either `keywords` or `patterns` must be specified.
-- bg<sub>color</sub> (optional, string): The background color to the highlighted text (default: "#ffff00")
+- bg_color (optional, string): The background color to the highlighted text (default: "#ffff00")
 
 ## JS (`js`)
 
@@ -116,11 +116,11 @@ Configuration type: string. The string is the JS code to run.
 
 You must define either (or both) of the two global functions: `modify_feed` and `modify_post`.
 
-### modify<sub>feed</sub>
+### modify_feed
 
 You can define a function named `modify_feed` that takes one argument: `feed`, where `feed` is the RSS feed. The function should return the updated `feed`.
 
-Depending on the source's content<sub>type</sub>, the feed's available fields are different. Check out either [Channel](https://docs.rs/rss/latest/rss/struct.Channel.html) or [Feed](https://docs.rs/atom_syndication/latest/atom_syndication/struct.Feed.html). Here's an example on updating a feed's title:
+Depending on the source's content_type, the feed's available fields are different. Check out either [Channel](https://docs.rs/rss/latest/rss/struct.Channel.html) or [Feed](https://docs.rs/atom_syndication/latest/atom_syndication/struct.Feed.html). Here's an example on updating a feed's title:
 
 ``` yaml
 - path: /set-title.xml
@@ -135,7 +135,7 @@ Depending on the source's content<sub>type</sub>, the feed's available fields ar
 
 You can use this function to modify arbitrary fields in the feed or even add new posts.
 
-### modify<sub>post</sub>
+### modify_post
 
 More often you may want to run a filter on individual posts instead of the whole feed. In such case you can define a function named `modify_post` that takes two arguments: `feed` and `post`, where `feed` is the RSS feed and `post` is the article. The function should return the updated `post`. If you want to remove the article, return `null`.
 
