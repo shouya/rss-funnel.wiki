@@ -105,7 +105,7 @@ Configuration Type: Object
 - patterns (optional, list of strings): A list of regular expressions. Either `keywords` or `patterns` must be specified.
 - bg_color (optional, string): The background color to the highlighted text (default: "#ffff00")
 
-## Merge extra feed (`merge_feed`)
+## Merge extra feed (`merge`)
 
 Merge articles from other feeds into the current feed. This is useful for merging multiple feeds into one.
 
@@ -123,9 +123,9 @@ Here's an example of merging multiple feeds:
 - path: /merge.xml
   source: https://example.com/feed1.xml
   filters:
-    - merge_feed: https://example.com/feed2.xml
-    - merge_feed: https://example.com/feed3.xml
-    - merge_feed:
+    - merge: https://example.com/feed2.xml
+    - merge: https://example.com/feed3.xml
+    - merge:
         source: https://example.com/feed4.xml
         filters:
           - remove_element:
