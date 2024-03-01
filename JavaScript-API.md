@@ -1,3 +1,5 @@
+This page lists the APIs available in the JavaScript runtime (for the `js`, `modify_post`, and `modify_feed` filters).
+
 ## Logging
 
 ```
