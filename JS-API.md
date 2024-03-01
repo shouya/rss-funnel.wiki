@@ -1,3 +1,11 @@
+## Logging
+
+```
+console.log(...)
+```
+
+## DOM
+
 Starting from version 0.0.4. There is a custom set of DOM API accessible in the JS runtime. The DOM API can be used to query and manipulate feed's description which is often in html format.
 
 Full API list:
