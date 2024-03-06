@@ -4,6 +4,7 @@ This page lists the APIs available in the JavaScript runtime (for the `js`, `mod
 
 ```
 console.log(...)
+console.error(...)
 ```
 
 ## DOM
@@ -46,5 +47,32 @@ class Node {
     children(): Node[];
 
     select(css_selector: string): Node[];
+}
+```
+
+## Utility functions
+
+```
+util.decode_html(string): string?;
+util.encode_html(string): string;
+```
+
+## Fetch (unreleaseD)
+
+```
+type RequestParam = {
+  method: "GET" | "POST" | "PUT" | "DELETE",
+  headers: { [key: string]: string },
+  body: string?
+}
+
+async fetch(url: string, params?: RequestParam): Response;
+
+class Response {
+  status: number,
+  headers: { [key: string]: string },
+  body: string | null
+
+  json(): Object
 }
 ```
