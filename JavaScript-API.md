@@ -66,7 +66,7 @@ type RequestParam = {
   body: string?
 }
 
-async fetch(url: string, params?: RequestParam): Response;
+fetch(url: string, params?: RequestParam): Promise<Response>;
 
 class Response {
   status: number,
