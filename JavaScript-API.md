@@ -52,14 +52,14 @@ class Node {
 
 ## Utility functions
 
-```
+```typescript
 util.decode_html(string): string?;
 util.encode_html(string): string;
 ```
 
 ## Fetch (unreleased)
 
-```
+```typescript
 type RequestParam = {
   method: "GET" | "POST" | "PUT" | "DELETE",
   headers: { [key: string]: string },
