@@ -57,7 +57,7 @@ util.decode_html(string): string?;
 util.encode_html(string): string;
 ```
 
-## Fetch (unreleaseD)
+## Fetch (unreleased)
 
 ```
 type RequestParam = {
