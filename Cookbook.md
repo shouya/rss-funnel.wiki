@@ -73,17 +73,27 @@ filters:
     source: https://www.reddit.com/r/selfhosted.rss
     filters:
       - modify_post: |
-          const comment_regex = /<a\b[^>]*href="(?<url>[^"]+)"[^>]*>\[comments\]<\/a>/;
-          const match = comment_regex.exec(post.content.value);
-          if (match === null) {
-            return;
-          }
-          // redirect to old reddit
-          const url = match.groups.url.replace(/www\.reddit\.com/, "old.reddit.com");
-          post.links[0].href = url;
+          // load comment from old reddit pages
+          post.links[0].href = post.links[0].href.replace(/www\.reddit\.com/, "old.reddit.com");
       - full_text:
-          keep_element: .nestedlisting
           append_mode: true
+          keep_element: .nestedlisting.sitetable
+      - note: remove buttons like "permalink", "embed", etc.
+      - remove_element:
+          # the list of buttons like "permalink", "embed", etc.
+          - ".flat-list.buttons"
+          # the vote buttons
+          - ".midcol.unvoted"
+          # the expand "[+]" button
+          - ".expand"
+          # deleted comments
+          - ".deleted.comment"
+      - modify_post: |
+          const dom = DOM.parse_document(post.content.value);
+          for (const comment of dom.select("form.usertext")) {
+            comment.set_outer_html(comment.inner_text());
+          }
+          post.content.value = dom.to_html();
 ```
 
 Note that you can leave out the `source` field and supply any reddit's official rss via the `?source=` parameter. e.g. http://example.com/reddit-comments.xml?source=https://old.reddit.com/r/selfhosted/top/.rss.
@@ -97,7 +107,7 @@ https://github.com/ajayyy/DeArrow is a crowdsourced database providing de-clickb
     source: https://www.youtube.com/feeds/videos.xml?channel_id=UCsXVk37bltHxD1rDPwtNM8Q
     filters:
       - modify_post: |
-          const video_id = post.id.split(':').pop(); # video id is the last segment of the post's id
+          const video_id = post.id.split(':').pop(); // video id is the last segment of the post's id
           const resp = await fetch(`https://sponsor.ajay.app/api/branding?videoID=${video_id}`);
           if (resp.status != 200) return;
 
