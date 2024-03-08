@@ -1,6 +1,6 @@
 *NOTE: Rss-funnel is under rapid development. This document attempts to describe the up-to-date filters with the code in latest `master` branch. The described features here may not fully align with that of the latest released version.*
 
-## Full Text (`full_text`)
+## `full_text`
 
 This filter fetches the full HTML of the article from the article's `link` and fill it in the `content` field of the article.
 
@@ -14,25 +14,25 @@ Properties:
 - keep_element (optional, string): Specify a selector to only keep the given element in the HTML.
 - client (optional, [Client config][Client config]): you can specify special http settings for the request like setting Cookies or User-Agent.
 
-## Simplify HTML (`simplify_html`)
+## `simplify_html`
 
 This filter simplifies the HTML using [readability](https://github.com/kumabook/readability).
 
 Configuration type: Object. Only an empty object without property is accepted.
 
-## Remove HTML elements (`remove_element`)
+## `remove_element`
 
 This filter removes HTML elements matching the CSS selectors.
 
 Configuration type: Array of strings. Each string is a CSS selector.
 
-## Keep HTML elements (`keep_element`)
+## `keep_element`
 
 This filter keeps HTML elements matching the given CSS selector.
 
 Configuration type: string. The string is a CSS selector.
 
-## Split (`split`)
+## `split`
 
 This filter splits one article into multiple ones. It is useful for splitting aggregated RSS feeds into individual articles (like [Hacker News Daily](https://www.daemonology.net/hn-daily/)).
 
@@ -49,7 +49,7 @@ Properties:
 
 The selectors are evaluated against the article's HTML. There is an validation to ensure that all selectors match the same number of elements. Or else the unsplit article is returned.
 
-## Sanitize text (`sanitize`)
+## `sanitize`
 
 This filter allows you to redact or replace text in the content of the articles. The operations are executed in the order specified.
 
@@ -68,7 +68,7 @@ Operations:
     - `from` (string): The regular expression to match. Use `(?<name>...)` for named capture groups.
     - `to` (string): The replacement. Use `$name` to refer to the named captured groups. Or use `$1`, `$2`, etc. to refer to the groups by index.
 
-## Keep_only/Discard Posts Filter (`keep_only` / `discard`)
+## `keep_only` / `discard`
 
 The keep_only/discard filter enables users to selectively retain or discard posts based on specified keywords or patterns.
 
@@ -95,7 +95,7 @@ For simple matching of non-regex keywords across any fields, users can directly 
 
 This example demonstrates discarding posts containing the keywords "crypto" and "blockchain" while keeping only those with titles starts with "Show HN:" or "Ask HN:".
 
-## Highlighter (`highlight`)
+## `highlight`
 
 Highlight matching keywords or any regular expression patterns in the posts' description.
 
@@ -105,7 +105,7 @@ Configuration Type: Object
 - patterns (optional, list of strings): A list of regular expressions. Either `keywords` or `patterns` must be specified.
 - bg_color (optional, string): The background color to the highlighted text (default: "#ffff00")
 
-## Merge extra feed (`merge`)
+## `merge`
 
 Merge articles from other feeds into the current feed. This is useful for merging multiple feeds into one.
 
@@ -132,11 +132,7 @@ Here's an example of merging multiple feeds:
               - .ads
 ```
 
-Sure, here's an updated version of the documentation with the new sections for `modify_post` and `modify_feed` filters, and the `js` section updated to reflect the recommended approach:
-
-Got it, here's the updated version with the additional information:
-
-## Modify Post Filter (`modify_post`)
+## `modify_post`
 
 The `modify_post` filter allows you to modify individual posts in the feed using JavaScript code.
 
@@ -179,7 +175,7 @@ You can also use `await` inside the code to perform asynchronous operations. See
 
 For an example of using `await` with `fetch`, check out the [DeArrow YouTube feed](https://github.com/shouya/rss-funnel/wiki/Cookbook#dearrow-youtube-feed) in the Cookbook.
 
-## Modify Feed Filter (`modify_feed`)
+## `modify_feed`
 
 The `modify_feed` filter allows you to modify the entire feed using JavaScript code.
 
@@ -209,7 +205,7 @@ You can use the "Json" mode on the inspector UI to view the JSON representation 
 
 You can also use `await` inside the code to perform asynchronous operations. See the [JavaScript API](https://github.com/shouya/rss-funnel/wiki/JavaScript-API) documentation for more details.
 
-## JS (`js`) - Deprecated
+## `js` (deprecated)
 
 **Note**: This filter is deprecated. It is recommended to use the `modify_post` or `modify_feed` filters instead, as they provide a more streamlined interface for modifying posts and feeds, respectively.
 
