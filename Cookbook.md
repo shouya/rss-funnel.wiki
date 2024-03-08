@@ -78,7 +78,6 @@ filters:
       - full_text:
           append_mode: true
           keep_element: .nestedlisting.sitetable
-      - note: remove buttons like "permalink", "embed", etc.
       - remove_element:
           # the list of buttons like "permalink", "embed", etc.
           - ".flat-list.buttons"
