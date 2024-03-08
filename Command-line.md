@@ -28,7 +28,7 @@ $ rss-funnel [OPTIONS] <SUBCOMMAND>
 2. **Test:**
 
    ```
-   $ rss-funnel test [OPTIONS] <ENDPOINT>
+   $ rss-funnel -c <CONFIG_FILE> test [OPTIONS] <ENDPOINT>
    ```
 
    - Tests the specified endpoint with the given configuration options.
@@ -60,7 +60,7 @@ The server configuration includes settings for running the server.
 **Example:**
 
 ```
-$ rss-funnel server --config /path/to/config.yaml
+$ rss-funnel --config /path/to/config.yaml server
 ```
 
 ## Testing an Endpoint
@@ -68,7 +68,7 @@ $ rss-funnel server --config /path/to/config.yaml
 To test a specific endpoint, use the following command:
 
 ```
-$ rss-funnel test --config /path/to/config.yaml <ENDPOINT>
+$ rss-funnel --config /path/to/config.yaml test <ENDPOINT>
 ```
 
 ## Environment
