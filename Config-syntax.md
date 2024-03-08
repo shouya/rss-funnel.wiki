@@ -1,45 +1,60 @@
-## Endpoint
+Sure, here's an improved version of the documentation with clearer language and formatting:
 
-The most important part of the configuration is the definition of endpoints. Each endpoint correspond to a RSS feed ready for consumption.
+## Endpoints
 
-Properties:
+The most crucial part of the configuration is the definition of endpoints. Each endpoint corresponds to an RSS feed ready for consumption.
 
-- `path` (required): The path of the endpoint. The path should start with `/`.
-- `note` (optional): A note for the endpoint. Only used for display purpose.
-- `source` (optional): The source url of the RSS feed.
-  - If not specified, you must specify `?source=<url>` query in the request. This allows for usages like applying same filters for different feeds.
-  - If the source points to a HTML page, `rss-funnel` will try to generate a RSS feed from the page with a single article. You can then use `split` filter to split the single article into multiple articles. See [Cookbook: Hacker News Top Links](https://github.com/shouya/rss-funnel/wiki/Cookbook#hacker-news-top-links) for an example.
+**Properties:**
+
+- `path` (required): The path of the endpoint. The path should start with a forward slash `/`.
+- `note` (optional): A note describing the endpoint. Used for display purposes only.
+- `source` (optional): The source URL of the RSS feed.
+  - If not specified, you must include `?source=<url>` query in the request. This allows applying the same filters to different feeds.
+  - If the source points to an HTML page, `rss-funnel` will attempt to generate an RSS feed from the page with a single article. You can then use the `split` filter to divide the single article into multiple articles. See [Cookbook: Hacker News Top Links](https://github.com/shouya/rss-funnel/wiki/Cookbook#hacker-news-top-links) for an example.
 - `filters` (required): A list of filters to apply to the feed.
-  - The feed from the `source` goes through the filters in the order specified. You can think of each filter as corresponding to a transformation on the `Feed`.
-  - Each filter is specified as an YAML object with the singleton key being the name of the filter and the value being the configuration of the filter.
-    - For example, in the filter definition: `- keep_element: .p_mainnew`
-      - the filter's name is `keep_element`
-      - the configuration is the string value `.p_mainnew`. Depending on the filter, the configuration can have different types.
+  - The feed from the `source` goes through the filters in the specified order. Each filter corresponds to a transformation on the `Feed` object.
+  - Each filter is specified as a YAML object with the filter's name as the key and its configuration as the value.
+  - For example, in the filter definition: `- keep_element: .p_mainnew`
+    - The filter's name is `keep_element`.
+    - The configuration is the string value `.p_mainnew`. The configuration type depends on the filter.
   - The `Feed` object from the last filter is returned as the response.
-- `client` (optional): The configuration for the HTTP client used to fetch the source like the user<sub>agent</sub>. See [Client config](https://github.com/shouya/rss-funnel/wiki/Client-config) for detail.
+- `client` (optional): The configuration for the HTTP client used to fetch the source, such as the user agent. See [Client config](https://github.com/shouya/rss-funnel/wiki/Client-config) for details.
 
 ## Client
 
-There are two places a request needs to be made to the remote servers:
+Requests need to be made to remote servers in two places:
 
-- the initial fetch of the =source=
-- in the =full_text= filter
-- in the =merge_feed= filter
+- The initial fetch of the `source`.
+- In the `full_text` filter.
+- In the `merge_feed` filter.
 
-You may want to specify certain http config for these requests. You have to specify these config through the =client= field.
+You may want to specify certain HTTP configurations for these requests. You can specify these configurations through the `client` field.
 
-Here are all the fields you can use:
+**Available fields:**
 
-- timeout (optional, Duration): The timeout in each individual request. You can specify a string value like =20s= ([[https://docs.rs/duration-str/latest/duration_str/index.html][supported formats]]). Default to 10 seconds.
-- user_agent (optional, String): The user agent used in fetching the url. Defaults to =rss-funnel/<version>=
-- accept (optional, String)
-- referer (optional, String)
-- set_cookie (optional, String)
-- assume_content_type (optional, String): assume the server returns this content_type. Useful for feeds whose server returns wrong content_type that prevents correct parsing.
+- `timeout` (optional, Duration): The timeout for each individual request. You can specify a string value like `20s` ([supported formats](https://docs.rs/duration-str/latest/duration_str/index.html)). Defaults to 10 seconds.
+- `user_agent` (optional, String): The user agent used for fetching the URL. Defaults to `rss-funnel/<version>`.
+- `accept` (optional, String): The `Accept` header value.
+- `referer` (optional, String): The `Referer` header value.
+- `set_cookie` (optional, String): The value for the `Set-Cookie` header.
+- `assume_content_type` (optional, String): Assume the server returns this `Content-Type`. Useful for feeds whose server returns an incorrect `Content-Type` that prevents proper parsing.
 
 ## Source
 
-TODO
+The `source` is a configuration data structure that holds a future feed. This configuration is currently used in two places:
+
+- In the `source` field inside the endpoint's configuration.
+- In the `merge` filter, either implicitly as the configuration's value or via a `source` field. For the `merge` filter, you can specify multiple sources in an array, and they will be fetched in parallel.
+
+The source can be written in three formats:
+
+1. An absolute URL to the RSS source, e.g., `source: https://example.com/feed.xml`.
+2. A relative URL, starting with a forward slash `/`, that refers to another endpoint on the instance, e.g., `source: /another-endpoint.xml?source=https://example.com/feed.xml`.
+3. A "from scratch" structure, which is an object with the following string fields. Such a source represents a blank feed created from scratch:
+   - `format` (required, enum: "rss" or "atom")
+   - `title` (required, string)
+   - `link` (optional, string)
+   - `description` (optional, string)
 
 ## Filters
 
