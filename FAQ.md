@@ -1,6 +1,8 @@
 ### How to inspect the RSS feed without subscribing it in a RSS reader?
 
-I use the [rss preview](https://github.com/aureliendavid/rsspreview) extension. It shows a preview when visiting the feed's url.
+Use the Inspector UI! Visit http://127.0.0.1/ and you'll be redirected.
+
+You can also use extensions like [rss preview](https://github.com/aureliendavid/rsspreview).
 
 ### Full-text doesn't work for my RSS reader
 
