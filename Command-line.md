@@ -52,24 +52,6 @@ endpoints:
     # ... endpoint configuration ...
 ```
 
-## Server Configuration
-
-The server configuration includes settings for running the server.
-
-**Example:**
-
-```
-$ rss-funnel --config /path/to/config.yaml server
-```
-
-## Testing an Endpoint
-
-To test a specific endpoint, use the following command:
-
-```
-$ rss-funnel --config /path/to/config.yaml test <ENDPOINT>
-```
-
 ## Environment
 
 It's often more convenient to specify the server flags via environment
