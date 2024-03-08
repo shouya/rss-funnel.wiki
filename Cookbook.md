@@ -27,11 +27,7 @@ filters:
   - path: /inspect.xml
     note: Utility for inspecting RSS feeds
     filters:
-      - js: |
-          function update_post(feed, post) {
-            post.content = `<pre>${JSON.stringify(post, null, 2)}</pre>`;
-            return post;
-          }
+      - modify_post: post.content = `<pre>${JSON.stringify(post, null, 2)}</pre>`;
 ```
 
 Note you need to supply `?source=http://your-domain.com/feed.xml` in the query string if you omit the `source` field in the endpoint definition.
