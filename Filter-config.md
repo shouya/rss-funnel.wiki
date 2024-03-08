@@ -132,52 +132,87 @@ Here's an example of merging multiple feeds:
               - .ads
 ```
 
-## JS (`js`)
+Sure, here's an updated version of the documentation with the new sections for `modify_post` and `modify_feed` filters, and the `js` section updated to reflect the recommended approach:
 
-This filter allows you to run arbitrary JS code to transform the articles. The JS runtime is built upon Fabrice Bellard's [QuickJS](https://bellard.org/quickjs/) (via [rquickjs](https://github.com/DelSkayn/rquickjs) lib).
+Got it, here's the updated version with the additional information:
 
-Configuration type: string. The string is the JS code to run.
+## Modify Post Filter (`modify_post`)
 
-You must define either (or both) of the two global functions: `modify_feed` and `modify_post`.
+The `modify_post` filter allows you to modify individual posts in the feed using JavaScript code.
 
-### modify_feed
+Configuration Type: string
 
-You can define a function named `modify_feed` that takes one argument: `feed`, where `feed` is the RSS feed. The function should return the updated `feed`.
+The string should be the JavaScript code that modifies the `post` variable in-place. You can also read from the `feed` variable in this filter. If you want to remove the article, set `post = null` or return `null`.
 
-Depending on the source's content_type, the feed's available fields are different. Check out either [Channel](https://docs.rs/rss/latest/rss/struct.Channel.html) or [Feed](https://docs.rs/atom_syndication/latest/atom_syndication/struct.Feed.html). Here's an example on updating a feed's title:
+Example:
 
-``` yaml
-- path: /set-title.xml
-  source: https://tokio.rs/_next/static/feed.xml
+```yaml
+- path: /modify-title.xml
+  source: https://example.com/feed.xml
   filters:
-    - js: |
-        function modify_feed(feed) {
-          feed.title = "My Modified Tokio Blog Feed"
-          return feed;
-        }
-```
-
-You can use this function to modify arbitrary fields in the feed or even add new posts.
-
-### modify_post
-
-More often you may want to run a filter on individual posts instead of the whole feed. In such case you can define a function named `modify_post` that takes two arguments: `feed` and `post`, where `feed` is the RSS feed and `post` is the article. The function should return the updated `post`. If you want to remove the article, return `null`.
-
-The actual fields of `feed` and `post` can be found at:
-
-- rss: [Channel](https://docs.rs/rss/latest/rss/struct.Channel.html), [Item](https://docs.rs/rss/latest/rss/struct.Item.html)
-- atom: [Feed](https://docs.rs/atom_syndication/latest/atom_syndication/struct.Feed.html), [Entry](https://docs.rs/atom_syndication/latest/atom_syndication/struct.Entry.html)
-
-It's best to print out the `feed` and `post` to see what fields are available. The sample `/inspect.xml` endpoint is useful for this purpose.
-
-``` yaml
-- path: /inspect.xml
-  filters:
-    - js: |
-        function modify_post(feed, post) {
-          post.content = `<pre>${JSON.stringify(post, null, 2)}</pre>`;
-          return post;
-        }
+    - modify_post: post.title = `${post.title} (modified)`
 ```
 
 You can use `console.log(string)` function to print debugging info to the stdout.
+
+You can also early return from the filter by using an `if` statement and returning. Only the modifications made before the early return will be applied.
+
+```yaml
+- path: /early-return.xml
+  source: https://example.com/feed.xml
+  filters:
+    - modify_post: |
+        if (post.title.includes("skip")) {
+          return;
+        }
+        post.title = `${post.title} (modified)`
+```
+
+The actual fields of `post` can be found at:
+
+- rss: [Item](https://docs.rs/rss/latest/rss/struct.Item.html)
+- atom: [Entry](https://docs.rs/atom_syndication/latest/atom_syndication/struct.Entry.html)
+
+You can use the "Json" mode on the inspector UI to view the JSON representation of the posts you're manipulating.
+
+You can also use `await` inside the code to perform asynchronous operations. See the [JavaScript API](https://github.com/shouya/rss-funnel/wiki/JavaScript-API) documentation for more details.
+
+For an example of using `await` with `fetch`, check out the [DeArrow YouTube feed](https://github.com/shouya/rss-funnel/wiki/Cookbook#dearrow-youtube-feed) in the Cookbook.
+
+## Modify Feed Filter (`modify_feed`)
+
+The `modify_feed` filter allows you to modify the entire feed using JavaScript code.
+
+Configuration Type: string
+
+The string should be the JavaScript code that modifies the `feed` variable in-place.
+
+Example:
+
+```yaml
+- path: /set-title.xml
+  source: https://tokio.rs/_next/static/feed.xml
+  filters:
+    - modify_feed: feed.title.value = "My Modified Tokio Blog Feed"
+```
+
+You can use `console.log(string)` function to print debugging info to the stdout.
+
+You can also early return from the filter by using an `if` statement and returning. Only the modifications made before the early return will be applied.
+
+The actual fields of `feed` can be found at:
+
+- rss: [Channel](https://docs.rs/rss/latest/rss/struct.Channel.html)
+- atom: [Feed](https://docs.rs/atom_syndication/latest/atom_syndication/struct.Feed.html)
+
+You can use the "Json" mode on the inspector UI to view the JSON representation of the feed you're manipulating.
+
+You can also use `await` inside the code to perform asynchronous operations. See the [JavaScript API](https://github.com/shouya/rss-funnel/wiki/JavaScript-API) documentation for more details.
+
+## JS (`js`) - Deprecated
+
+**Note**: This filter is deprecated. It is recommended to use the `modify_post` or `modify_feed` filters instead, as they provide a more streamlined interface for modifying posts and feeds, respectively.
+
+Configuration type: string. The string is the JavaScript code to run.
+
+You must define either (or both) of the two global functions: `modify_feed` and `modify_post`.
