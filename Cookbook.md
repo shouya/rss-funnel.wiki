@@ -94,3 +94,38 @@ filters:
 ```
 
 Note that you can leave out the `source` field and supply any reddit's official rss via the `?source=` parameter. e.g. http://example.com/reddit-comments.xml?source=https://old.reddit.com/r/selfhosted/top/.rss.
+
+## DeArrow YouTube feed
+
+https://github.com/ajayyy/DeArrow is a crowdsourced database providing de-clickbait-ed YouTube title and thumbnail. The following config demonstrate the use of `fetch` API in `modify_post` to replace the YouTube feed's title and thumbnail.
+
+```yaml
+  - path: /kurtzgesagt-dearrow.xml
+    source: https://www.youtube.com/feeds/videos.xml?channel_id=UCsXVk37bltHxD1rDPwtNM8Q
+    filters:
+      - modify_post: |
+          const video_id = post.id.split(':').pop();
+          let resp = await fetch(`https://sponsor.ajay.app/api/branding?videoID=${video_id}`);
+          if (resp.status == 200) {
+            let [{title}] = resp.json().titles;
+            post.title.value = title;
+          }
+          let thumbnail = post.extensions.media.group.filter(g => g.name == 'media:group')[0].children.thumbnail[0];
+          thumbnail.attrs.url = `https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=${video_id}`;
+      - modify_post: |
+          if (post.title.value.includes('#shorts')) {
+            return null;
+          }
+```
+
+## Remove YouTube shorts
+
+```yaml
+  - path: /kurtzgesagt-dearrow.xml
+    source: https://www.youtube.com/feeds/videos.xml?channel_id=UCsXVk37bltHxD1rDPwtNM8Q
+    filters:
+      - modify_post: |
+          if (post.title.value.includes('#shorts')) {
+            return null;
+          }
+```
