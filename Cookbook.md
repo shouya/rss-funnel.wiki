@@ -105,16 +105,16 @@ https://github.com/ajayyy/DeArrow is a crowdsourced database providing de-clickb
     filters:
       - modify_post: |
           const video_id = post.id.split(':').pop(); # video id is the last segment of the post's id
-          let resp = await fetch(`https://sponsor.ajay.app/api/branding?videoID=${video_id}`);
+          const resp = await fetch(`https://sponsor.ajay.app/api/branding?videoID=${video_id}`);
           if (resp.status != 200) return;
 
-          # update the title
-          const [title] = resp.json().titles;
-          post.title.value = title.title;
-          # update the thumbnail
+          // update the title
+          const [{title}] = resp.json().titles;
+          post.title.value = title;
+
+          // update the thumbnail
           const thumbnail = post.extensions.media.group.filter(g => g.name == 'media:group')[0].children.thumbnail[0];
           thumbnail.attrs.url = `https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=${video_id}`;
-
 ```
 
 ## Remove YouTube shorts
