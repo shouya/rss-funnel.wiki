@@ -130,3 +130,24 @@ https://github.com/ajayyy/DeArrow is a crowdsourced database providing de-clickb
             return null;
           }
 ```
+
+## Aggregate feeds from multiple sources
+
+
+```yaml
+  - path: /rss-tool-releases.xml
+    note: Merging multiple feeds into one
+    source:
+      format: rss
+      title: RSS Tool Releases
+      description: An aggregated feed of releases from various projects
+    filters:
+      - merge:
+          source:
+            - /github-release.xml?source=https://github.com/shouya/rss-funnel/releases
+            - /github-release.xml?source=https://github.com/RSS-Bridge/rss-bridge/releases
+      - convert_to: atom
+      - merge:
+          - https://selfh.st/releases/feed/latest/project/yarr.xml
+          - https://selfh.st/releases/feed/latest/project/miniflux.xml
+```
