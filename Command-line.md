@@ -6,14 +6,14 @@ $ rss-funnel [OPTIONS] <SUBCOMMAND>
 
 ### Options:
 
-- `--config`: Path to the configuration file. (Required)
+- `--config`/`-c`: Path to the configuration file. (Required)
 
 ### Subcommands:
 
 1. **Server:**
 
    ```
-   $ rss-funnel server [OPTIONS]
+   $ rss-funnel -c <CONFIG_FILE> server [OPTIONS]
    ```
 
    - Starts the server with the specified configuration.
