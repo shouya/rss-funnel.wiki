@@ -1,3 +1,19 @@
+## Docker compose
+
+```yaml
+version: "3.8"
+services:
+  rss-funnel:
+    image: ghcr.io/shouya/rss-funnel:latest
+    ports:
+      - 4080:4080
+    environment:
+      RSS_FUNNEL_CONFIG: /funnel.yaml
+      RSS_FUNNEL_BIND: 0.0.0.0:4080
+    volumes:
+      - ./funnel.yaml:/funnel.yaml
+```
+
 ## Kubernetes
 
 Here's a snippet from my infra code in Kubernetes deployment. It automatically fetches the latest config from a gist.
