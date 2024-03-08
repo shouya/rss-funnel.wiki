@@ -38,7 +38,6 @@ $ rss-funnel [OPTIONS] <SUBCOMMAND>
    - `--source`: Source URL for the endpoint.
    - `--limit_filters`: Limit the first N filter steps to run.
    - `--limit_posts`: Limit the number of items in the feed.
-   - `--compact_output`: Compact the XML output.
    - `--quiet`: Do not print XML output.
 
 ## Configuration File
