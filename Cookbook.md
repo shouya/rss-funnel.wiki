@@ -112,10 +112,6 @@ https://github.com/ajayyy/DeArrow is a crowdsourced database providing de-clickb
           }
           let thumbnail = post.extensions.media.group.filter(g => g.name == 'media:group')[0].children.thumbnail[0];
           thumbnail.attrs.url = `https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=${video_id}`;
-      - modify_post: |
-          if (post.title.value.includes('#shorts')) {
-            return null;
-          }
 ```
 
 ## Remove YouTube shorts
