@@ -46,7 +46,7 @@ filters:
         return `magnet:?xt=urn:btih:${match.groups.info_hash}`;
       }
 
-      function update_post(feed, post) {
+      function modify_post(feed, post) {
         if (post.enclosures) {
           return post;
         }
@@ -72,18 +72,15 @@ filters:
   - path: /reddit-comments.xml
     source: https://www.reddit.com/r/selfhosted.rss
     filters:
-      - js: |
-          function modify_post(feed, post) {
-            const comment_regex = /<a\b[^>]*href="(?<url>[^"]+)"[^>]*>\[comments\]<\/a>/;
-            const match = comment_regex.exec(post.content.value);
-            if (match === null) {
-              return post;
-            }
-            // redirect to old reddit
-            const url = match.groups.url.replace(/www\.reddit\.com/, "old.reddit.com");
-            post.links[0].href = url;
-            return post;
+      - modify_post: |
+          const comment_regex = /<a\b[^>]*href="(?<url>[^"]+)"[^>]*>\[comments\]<\/a>/;
+          const match = comment_regex.exec(post.content.value);
+          if (match === null) {
+            return;
           }
+          // redirect to old reddit
+          const url = match.groups.url.replace(/www\.reddit\.com/, "old.reddit.com");
+          post.links[0].href = url;
       - full_text:
           keep_element: .nestedlisting
           append_mode: true
