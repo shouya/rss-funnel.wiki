@@ -109,28 +109,63 @@ Configuration Type: Object
 
 Merge articles from other feeds into the current feed. This is useful for merging multiple feeds into one.
 
-Configuration type: Object or String
+Configuration type: Object, or a single source string, or an array of sources
 
-- source (required, string): The URL of the feed to merge.
-- client (optional, [Client config][Client config]): you can specify special http settings for the request like setting Cookies or User-Agent.
-- filters: (optional, list of filters): The filters to apply to the merged feed. The filters are applied in the order specified.
+Properties:
 
-You can also specify the source as a string, in which case the source is the URL of the feed and no filters are applied.
+- source (required, string or array of strings/objects): The URL or source of the feed(s) to merge. See the [source syntax](https://github.com/shouya/rss-funnel/wiki/Config-syntax#source) documentation for more information.
+- parallelism (optional, number): The number of concurrent requests to make for fetching multiple sources (default: 20).
+- client (optional, [Client config](https://github.com/shouya/rss-funnel/wiki/Config-syntax#client)): You can specify special HTTP settings for the request, like setting Cookies or User-Agent.
+- filters (optional, list of filters): The filters to apply to the merged feed. The filters are applied in the order specified.
 
-Here's an example of merging multiple feeds:
+Example of merging multiple feeds:
 
-``` yaml
+```yaml
 - path: /merge.xml
   source: https://example.com/feed1.xml
   filters:
-    - merge: https://example.com/feed2.xml
-    - merge: https://example.com/feed3.xml
     - merge:
-        source: https://example.com/feed4.xml
+        source:
+          - https://example.com/feed2.xml
+          - https://example.com/feed3.xml
+          - https://example.com/feed4.xml
+        client:
+          user_agent: My Custom User-Agent
+        parallelism: 10
         filters:
           - remove_element:
-              - .ads
+            - .ads
+
+# or, if you don't need extra configuration:
+- path: /merge.xml
+  source: https://example.com/feed1.xml
+  filters:
+    - merge:
+      - https://example.com/feed2.xml
+      - https://example.com/feed3.xml
+      - https://example.com/feed4.xml
 ```
+
+In this example, the feeds from `https://example.com/feed2.xml`, `https://example.com/feed3.xml`, and `https://example.com/feed4.xml` are merged into the current feed (`https://example.com/feed1.xml`). The merged feed then has the `.ads` elements removed using the `remove_element` filter. The `parallelism` option is set to `10`, which means up to 10 feeds will be fetched concurrently.
+
+Example of merging a feed created "from scratch":
+
+```yaml
+- path: /from-scratch.xml
+  source:
+    from_scratch:
+      format: rss
+      title: My Custom Feed
+      link: https://example.com
+      description: This is a custom feed created from scratch
+  filters:
+    - merge:
+        source:
+          - https://example.com/feed1.xml
+          - https://example.com/feed2.xml
+```
+
+In this example, a new feed is created "from scratch" with a custom title, link, and description. The articles from `https://example.com/feed1.xml` and `https://example.com/feed2.xml` are then merged into this custom feed.
 
 ## `modify_post`
 
