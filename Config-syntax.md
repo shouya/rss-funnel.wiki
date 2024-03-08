@@ -61,3 +61,16 @@ The URL can point to a feed source in rss and atom format. But it can also point
 ## Filters
 
 See [[Filters]].
+
+## Authentication
+
+You can specify the authentication info in the configuration file to protect the inspector UI behind a login page. The configuration syntax is as follows:
+
+```yaml
+auth:
+  username: admin
+  password: hunter2
+
+endpoints: ...
+```
+
