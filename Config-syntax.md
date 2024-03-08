@@ -1,4 +1,28 @@
-Sure, here's an improved version of the documentation with clearer language and formatting:
+## Config syntax
+
+The config file is written in yaml. Here's an example:
+
+```yaml
+auth:
+  username: admin
+  password: 'secr3tp@ssw0rd'
+
+endpoints:
+  - path: /tokio-blog.xml
+    note: Full text of Tokio blog
+    source: https://tokio.rs/_next/static/feed.xml
+    filters:
+      - full_text: {}
+      - simplify_html: {}
+
+  - path: /hackernews.xml
+    note: Full text of Hacker News
+    source: https://news.ycombinator.com/rss
+    filters:
+      - full_text:
+          simplify: true
+          append_mode: true
+```
 
 ## Endpoints
 
@@ -74,3 +98,4 @@ auth:
 endpoints: ...
 ```
 
+If `auth` config is not specified, the inspector ui will be public.
