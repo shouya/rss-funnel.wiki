@@ -1,4 +1,6 @@
-Here's a snippet from my infra code in Kubernetes deployment.
+## Kubernetes
+
+Here's a snippet from my infra code in Kubernetes deployment. It automatically fetches the latest config from a gist.
 
 ```yaml
 apiVersion: apps/v1
