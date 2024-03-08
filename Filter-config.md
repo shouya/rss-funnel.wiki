@@ -248,7 +248,31 @@ Configuration type: string. The string is the JavaScript code to run.
 
 You must define either (or both) of the two global functions: `modify_feed` and `modify_post`.
 
-Sure, here's the documentation for the `note` filter:
+## `convert_to`
+
+The `convert_to` filter allows you to convert the format of the feed from RSS to Atom, or vice versa. This can be helpful when you want to use the `modify_post` or `modify_feed` filters on feeds of different formats, as it allows you to write your JavaScript code in a uniform way, targeting a specific feed format.
+
+Configuration type: string
+
+The string should be either `rss` or `atom`, specifying the format you want to convert the feed to.
+
+Example:
+
+```yaml
+- path: /rss-feed.xml
+  source: https://example.com/atom-feed.xml
+  filters:
+    - convert_to: rss
+    - modify_post: |
+        // JavaScript code targeting RSS format
+        post.title = `${post.title} (modified)`;
+```
+
+In this example, the original Atom feed from `https://example.com/atom-feed.xml` is first converted to the RSS format using the `convert_to: rss` filter. The `modify_post` filter then modifies the post titles, and the JavaScript code is written for the RSS format.
+
+**Note:** The conversion between feed formats is a best-effort process and may not be perfect, as there are many misaligned fields between the two formats. Some information or metadata may be lost or transformed during the conversion process.
+
+It's generally recommended to use the `convert_to` filter before using `modify_post` or `modify_feed` filters, as it allows you to write your JavaScript code in a consistent manner, targeting a specific feed format. This can make your code more readable and maintainable, especially when working with feeds from various sources and formats.
 
 ## `note`
 
