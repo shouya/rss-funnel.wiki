@@ -56,6 +56,8 @@ The source can be written in three formats:
    - `link` (optional, string)
    - `description` (optional, string)
 
+The URL can point to a feed source in rss and atom format. But it can also point to a HTML page, in which case, a feed will be generated with the page's body as the only post, allowing for future customization with filters.
+
 ## Filters
 
 See [[Filters]].
