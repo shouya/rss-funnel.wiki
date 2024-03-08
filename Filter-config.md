@@ -1,4 +1,4 @@
-*NOTE: Rss-funnel is under rapid development. This document attempts to describe the up-to-date filters with the code in latest `master` branch. The described features here may not fully align with that of the latest released version.*
+*NOTE: rss-funnel is under rapid development. This document attempts to describe the up-to-date filters with the code in latest `master` branch. The described features here may not fully align with that of the latest released version.*
 
 ## `full_text`
 
@@ -247,3 +247,24 @@ You can also use `await` inside the code to perform asynchronous operations. See
 Configuration type: string. The string is the JavaScript code to run.
 
 You must define either (or both) of the two global functions: `modify_feed` and `modify_post`.
+
+Sure, here's the documentation for the `note` filter:
+
+## `note`
+
+The `note` filter is a special filter that has no effect on the feed or its articles. It serves only documentation purposes, allowing you to add notes or comments to your filter configuration.
+
+Configuration type: string
+
+The string should be the note or comment you want to add.
+
+Example:
+
+```yaml
+- path: /feed.xml
+  source: https://example.com/feed.xml
+  filters:
+    - note: This feed is for demonstration purposes only
+    - remove_element:
+      - .ads
+```
