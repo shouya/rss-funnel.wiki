@@ -82,12 +82,14 @@ Configuration Type: Object
 For simple matching of non-regex keywords across any fields, users can directly specify the string or a list of strings as a short-hand. Example:
 
 ```yaml
-- path: /show-or-ask-hn.xml source: <https://news.ycombinator.com/rss> filters:
-  - discard:
-    - crypto
-    - blockchain
-  - discard: openai
-  - keep_only:
+- path: /show-or-ask-hn.xml 
+  source: <https://news.ycombinator.com/rss> 
+  filters:
+    - discard:
+      - crypto
+      - blockchain
+    - discard: openai
+    - keep_only:
       field: title
       matches:
         - '<sup>Show</sup> HN:'
