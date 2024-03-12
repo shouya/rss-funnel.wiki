@@ -77,7 +77,7 @@ Configuration Type: Object
 - field (optional, enum): One of `title`, `description`, or `any` (default: `any`). If `any` is chosen, the filter applies to both the title and description of a post.
 - matches (string, or a list of strings): Regular expressions to match in the selected `field` of a post.
 - contains (string, or a list of strings): Plain strings to identify in the selected `field` of a post.
-- case_sensitive (optional, boolean): Specifies whether the matching should be case-sensitive or not (default: true, will be changed to false on 0.2.x release).
+- case_sensitive (optional, boolean): Specifies whether the matching should be case-sensitive or not (default: false).
 
 For simple matching of non-regex keywords across any fields, users can directly specify the string or a list of strings as a short-hand. Example:
 
