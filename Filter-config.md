@@ -96,8 +96,8 @@ For simple matching of non-regex keywords across any fields, users can directly 
     - keep_only:
       field: title
       matches:
-        - '<sup>Show</sup> HN:'
-        - '<sup>Ask</sup> HN:'
+        - 'Show HN:'
+        - 'Ask HN:'
       case_sensitive: true
 ```
 
