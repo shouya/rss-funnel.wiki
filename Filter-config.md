@@ -63,10 +63,14 @@ Operations:
   - keys:
     - `from` (string): The text to replace.
     - `to` (string): The replacement.
+    - `case_sensitive` (optional, boolean): Specifies whether the matching should be case-sensitive or not (default: false).
 - `replace_regex` (object): Replace the text matching the given regular expression with the given string.
   - keys:
     - `from` (string): The regular expression to match. Use `(?<name>...)` for named capture groups.
     - `to` (string): The replacement. Use `$name` to refer to the named captured groups. Or use `$1`, `$2`, etc. to refer to the groups by index.
+    - `case_sensitive` (optional, boolean): Specifies whether the matching should be case-sensitive or not (default: false).
+    
+Note that due to syntax limitations, there is no way to specify `remove` or `remove_regex` with case sensitivity. If you need to do so, you can use `replace` or `replace_regex` with an empty  `to` field.
 
 ## `keep_only` / `discard`
 
@@ -108,6 +112,7 @@ Configuration Type: Object
 - keywords (optional, list of strings): A list of literal strings to match on. Either `keywords` or `patterns` must be specified.
 - patterns (optional, list of strings): A list of regular expressions. Either `keywords` or `patterns` must be specified.
 - bg_color (optional, string): The background color to the highlighted text (default: "#ffff00")
+- case_sensitive (optional, boolean): Specifies whether the matching should be case-sensitive or not (default: false).
 
 ## `merge`
 
