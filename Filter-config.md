@@ -42,12 +42,15 @@ Configuration type: Object
 
 Properties:
 
-- title (required, string): The CSS selector for the title.
-- link (required, string): The CSS selector for the link.
-- content (required, string): The CSS selector for the content.
-- author (optional, string): The CSS selector for the author.
+- `title_selector` (required, string): The CSS selector for the title element. The `textContent` of each selected element is taken as the title.
+- `link_selector` (optional, string): The CSS selector for the link to the article. The url is extracted out of the `href` attribute of the selected elements. If the link selector is not specified, it takes on the value of `title_selector`.
+- `description_selector` (optional, string): The CSS selector for the description. The `innerHTML` of each selected element is taken as the description.
+- `author_selector` (optional, string): The CSS selector for the author.
+- `date_selector` (optional, string): The CSS selector for the publication date. The date is parsed from the `textContent` of the element or any of its attributes. Valid date formats are RFC3339 (e.g. `1996-12-19T16:39:57-08:00`) and RFC2822 (e.g. `Tue, 19 Dec 1996 16:39:57 -0800`).
 
-The selectors are evaluated against the article's HTML. There is an validation to ensure that all selectors match the same number of elements. Or else the unsplit article is returned.
+The selectors are evaluated against the article's `description` (or `content`) parsed as HTML.
+
+The user must ensure that all selectors match the same number of elements, otherwise rss-funnel will have no way to match up the selectors.
 
 ## `sanitize`
 
