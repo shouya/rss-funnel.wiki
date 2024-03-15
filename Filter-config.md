@@ -36,7 +36,7 @@ Configuration type: string. The string is a CSS selector.
 
 This filter splits one article into multiple ones. It is useful for splitting aggregated RSS feeds into individual articles (like [Hacker News Daily](https://www.daemonology.net/hn-daily/)).
 
-Each article is split by the given CSS selector. You must specify the css selectors for various fields, including `title`, `link`, `content`, as well as `author`. The `author` field is optional.
+Each article is split by the given CSS selector. You must specify the css selectors for various fields, including `title`, `link`, `content`, as well as `author`.
 
 Configuration type: Object
 
