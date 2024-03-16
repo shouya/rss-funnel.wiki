@@ -165,10 +165,11 @@ Example of merging a feed created "from scratch":
 ```yaml
 - path: /from-scratch.xml
   source:
-    format: rss
-    title: My Custom Feed
-    link: https://example.com
-    description: This is a custom feed created from scratch
+    from_scratch:
+      format: rss
+      title: My Custom Feed
+      link: https://example.com
+      description: This is a custom feed created from scratch
   filters:
     - merge:
         source:
