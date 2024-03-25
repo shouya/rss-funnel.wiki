@@ -113,9 +113,10 @@ Limit the number of posts. Config type: an integer or a duration string.
 This filter can operate in two modes:
 
 - count mode (integer): only the first `n` posts are kept
-- duration mode (duration string): only posts that are created within `duration` are kept
+- duration mode (duration string): only posts published within `duration` are kept
 
-The format of duration string follows the same format as any other duration strings. Find more information about the duration format at [duration_str](https://docs.rs/duration-str).
+The format of duration string follows the same format as duration strings used in other places. Find more information about the duration format at [duration_str](https://docs.rs/duration-str).
+
 
 Examples:
 
