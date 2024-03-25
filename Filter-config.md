@@ -106,6 +106,32 @@ For simple matching of non-regex keywords across any fields, users can directly 
 
 This example demonstrates discarding posts containing the keywords "crypto" and "blockchain" while keeping only those with titles starts with "Show HN:" or "Ask HN:".
 
+## `limit`
+
+Limit the number of posts. Config type: an integer or a duration string.
+
+This filter can operate in two modes:
+
+- count mode (integer): only the first `n` posts are kept
+- duration mode (duration string): only posts that are created within `duration` are kept
+
+The format of duration string follows the same format as any other duration strings. Find more information about the duration format at [duration_str](https://docs.rs/duration-str).
+
+Examples:
+
+``` yaml
+  - path: /hackernews-fresh.xml
+    source: https://news.ycombinator.com/rss
+    filters:
+      - limit: 8h
+
+  - path: /hackernews-first-10.xml
+    source: https://news.ycombinator.com/rss
+    filters:
+      - limit: 10
+```
+
+
 ## `highlight`
 
 Highlight matching keywords or any regular expression patterns in the posts' description.
