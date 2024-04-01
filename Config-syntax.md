@@ -62,6 +62,7 @@ You may want to specify certain HTTP configurations for these requests. You can 
 - `referer` (optional, String): The `Referer` header value.
 - `set_cookie` (optional, String): The value for the `Set-Cookie` header.
 - `assume_content_type` (optional, String): Assume the server returns this `Content-Type`. Useful for feeds whose server returns an incorrect `Content-Type` that prevents proper parsing.
+- `proxy` (optional, String): The proxy server to use for requests. The format is `http://<host>:<port>` or `socks5://<host>:<port>` (See [Proxy in reqwest - Rust]([https://docs.rs/reqwest/latest/reqwest/struct.Proxy.html])).
 
 ## Source
 
