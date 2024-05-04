@@ -55,6 +55,10 @@ class Node {
 ```typescript
 util.decode_html(string): string?;
 util.encode_html(string): string;
+util.encode_url(string): string;
+util.decode_url(string): string?;
+util.encode_base64(string): string;
+util.decode_base64(string): string?;
 ```
 
 ## Fetch (unreleased)
