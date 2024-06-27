@@ -38,4 +38,15 @@ endpoints:
       - full_text: {}
 ```
 
-In that case, any on-the-fly filters will be run after the filters defined in the config file.
+In that case, any On-the-Fly Filters will be run after the filters defined in the config file.
+
+## Filters with blank config
+
+Some filters, like `full_text` or `simplify_html` may use a blank config. To specify these as on-the-fly filters, the query parameter should take no value.
+
+Here's an example: `/otf?source=https://news.ycombinator.com/rss&limit=10&full_text&discard=crypto`
+
+
+## The ordering of On-the-Fly Filters
+
+The application order of On-the-Fly Filters is consistent with the order the filters are specified in the url query. In other words, there is no reordering of the On-the-Fly Filters.
