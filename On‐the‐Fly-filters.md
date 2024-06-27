@@ -1,5 +1,7 @@
 Sometimes you may want to run specific filters on a feed without having to define it in the config file. With On-the-Fly Filters enabled, you can specify these filters in URL query parameters to any endpoint to dynamically affect the behavior of an endpoint.
 
+*Thanks to @tillcash for suggesting this feature.*
+
 ## How to use On-the-Fly Filters?
 
 On endpoints with on-the-fly filters enabled, you can append filters as extra queries to the endpoint.
