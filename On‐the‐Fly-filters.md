@@ -18,7 +18,7 @@ All [normal filters](https://github.com/shouya/rss-funnel/wiki/Filter-config) ca
 
 ## How to enable On-the-Fly Filters?
 
-If you launch rss-funnel server without specifying a config file, e.g. `rss-funnel server`, then an endpoint with dynamic source and on-the-fly filter enabled will be created by default on `/otf`.
+If you launch rss-funnel server without specifying a config file, e.g. `rss-funnel server`, then an endpoint with dynamic source and on-the-fly filter enabled will be created by default on `/otf`. If you use Docker or use environment to configure the app, DO NOT specify the `RSS_FUNNEL_CONFIG` environment variable.
 
 Otherwise, if you have a config file, such endpoint will not be created automatically. However, you can easily create such endpoint in the config file as follows:
 
