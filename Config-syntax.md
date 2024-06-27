@@ -32,6 +32,7 @@ The most crucial part of the configuration is the definition of endpoints. Each 
 
 - `path` (required): The path of the endpoint. The path should start with a forward slash `/`.
 - `note` (optional): A note describing the endpoint. Used for display purposes only.
+- `on_the_fly_filters` (optional): Enable [[On‐the‐Fly filters]]. Defaults to false.
 - `source` (optional): The source URL of the RSS feed.
   - If not specified, you must include `?source=<url>` query in the request. This allows applying the same filters to different feeds.
   - If the source points to an HTML page, `rss-funnel` will attempt to generate an RSS feed from the page with a single article. You can then use the `split` filter to divide the single article into multiple articles. See [Cookbook: Hacker News Top Links](https://github.com/shouya/rss-funnel/wiki/Cookbook#hacker-news-top-links) for an example.
