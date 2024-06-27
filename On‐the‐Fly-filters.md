@@ -1,3 +1,5 @@
+(Unreleased feature: use nightly image or images after [0.1.2-14-gdfa08cc](https://github.com/users/shouya/packages/container/rss-funnel/235970832?tag=0.1.2-14-gdfa08cc) version)
+
 Sometimes you may want to run specific filters on a feed without having to define it in the config file. With On-the-Fly Filters enabled, you can specify these filters in URL query parameters to any endpoint to dynamically affect the behavior of an endpoint.
 
 *Thanks to @tillcash for suggesting this feature.*
