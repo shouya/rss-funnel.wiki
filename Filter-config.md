@@ -16,9 +16,9 @@ Properties:
 
 ## `simplify_html`
 
-This filter simplifies the HTML content of an article using [readability](https://github.com/kumabook/readability) and fills it into the `content` field of the article.
+This filter simplifies the HTML content of an article using [readability](https://github.com/kumabook/readability) and replaces the content to the article to the simplified version.
 
-This filter is typically used in conjunction with the `full_text` filter, which fetches the full HTML of the article from its `link`, applies [readability](https://github.com/kumabook/readability) to simplify the HTML content, and then fills it into the `content` field of the article.
+This filter is typically used in conjunction with the `full_text` filter, which fetches the full HTML of the article from its `link`, applies [readability](https://github.com/kumabook/readability) to simplify the HTML content, and then fills it into the content of the article.
 
 Configuration type: Object. Only an empty object without property is accepted.
 
@@ -81,7 +81,7 @@ Note that due to syntax limitations, there is no way to specify `remove` or `rem
 
 The keep_only/discard filter enables users to selectively retain or discard posts based on specified keywords or patterns.
 
-Configuration Type: Object
+Configuration Type: String, Array of Strings, or Object
 
 - field (optional, enum): One of `title`, `description`, or `any` (default: `any`). If `any` is chosen, the filter applies to both the title and description of a post.
 - matches (string, or a list of strings): Regular expressions to match in the selected `field` of a post.
