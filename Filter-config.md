@@ -16,11 +16,11 @@ Properties:
 
 ## `simplify_html`
 
-This filter simplifies the HTML content of an article using [readability](https://github.com/kumabook/readability) and replaces the content to the article to the simplified version.
-
-This filter is typically used in conjunction with the `full_text` filter, which fetches the full HTML of the article from its `link`, applies [readability](https://github.com/kumabook/readability) to simplify the HTML content, and then fills it into the content of the article.
+This filter simplifies the HTML content of an article using [readability](https://github.com/kumabook/readability) and replaces the content of the article to the simplified version.
 
 Configuration type: Object. Only an empty object without property is accepted.
+
+This filter is typically used after the `full_text` filter, which fetches the full HTML of the article from its `link`. And alternatively, you can specify `simplify` option in `full_text` filter to achieve the same effect.
 
 ## `remove_element`
 
