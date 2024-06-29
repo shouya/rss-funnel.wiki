@@ -2,7 +2,7 @@
 
 ## `full_text`
 
-This filter fetches the full HTML of the article from the article's `link` and fill it in the `content` field of the article.
+This filter fetches the full HTML of the article from the article's original source and fill it in the body of the article.
 
 Configuration type: Object
 
