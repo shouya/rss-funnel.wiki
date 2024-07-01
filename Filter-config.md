@@ -2,7 +2,7 @@
 
 ## `full_text`
 
-This filter fetches the full HTML of the article from the article's original source and fill it in the body of the article.
+This filter fetches the full HTML of the article from the article's original source and fill it in the body of the article. You probably want to specify `simplify` property or add a `simplify_html` filter after this filter.
 
 Configuration type: Object
 
@@ -16,7 +16,7 @@ Properties:
 
 ## `simplify_html`
 
-This filter simplifies the HTML content of an article using [readability](https://github.com/kumabook/readability) and replaces the content of the article to the simplified version.
+This filter simplifies the HTML content of an article using [readability](https://github.com/kumabook/readability) and replaces the content of the article with the simplified version.
 
 Configuration type: Object. Only an empty object without property is accepted.
 
