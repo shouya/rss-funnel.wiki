@@ -33,3 +33,9 @@ Please url-encode the fields if they contain special characters.
 ```
 https://rss-funnel-demo.fly.dev/_image?url=https://upload.wikimedia.org/wikipedia/commons/8/8f/IPA_chart_2020.svg&referer=none
 ```
+
+## Using built-in image proxy
+
+You may often use the image proxy endpoint by specifying an `image_proxy` filter. The filter will transform all matching image sources to proxied url with the specified parameters. See [Filters] page for details.
+
+If the image proxy does not satisfy your need and you want to use an external image proxy. You can still use the `image_proxy` filter with the `external` config specified.
