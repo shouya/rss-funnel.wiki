@@ -14,7 +14,7 @@ To enable the image proxy:
 
 ## Query Parameters
 
-- `url` (required): The image URL (url-encoded if it contains special characters)
+- `url` (required): The image URL
 - `proxy` (optional): Specify a proxy for the image request (see [reqwest::Proxy](https://docs.rs/reqwest/latest/reqwest/struct.Proxy.html) for supported types and formats)
 - `referer` (optional, default: `image_url`): The `referer` header for the image request
   - `none`: No referer header
@@ -27,6 +27,8 @@ To enable the image proxy:
   - `none`: No user-agent header
   - `transparent`: Set to the user's requesting user-agent field
   - (custom string): Set to the specified string
+
+Please url-encode the fields if they contain special characters.
 
 ## Example Request
 
