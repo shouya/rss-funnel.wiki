@@ -1,5 +1,3 @@
-# RSS Funnel Image Proxy
-
 Some websites restrict image loading based on certain conditions. Common measures include:
 - Validating the [Referer](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referer) header, often to limit loading to their own sites (known as [Inline linking](https://en.wikipedia.org/wiki/Inline_linking))
 - Blocking access from specific IP addresses
