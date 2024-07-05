@@ -36,6 +36,6 @@ https://rss-funnel-demo.fly.dev/_image?url=https://upload.wikimedia.org/wikipedi
 
 ## Using built-in image proxy
 
-You may often use the image proxy endpoint by specifying an `image_proxy` filter. The filter will transform all matching `<img>` sources to proxied url with the specified parameters. See [Filters] page for details.
+You may often use the image proxy endpoint by specifying an `image_proxy` filter. The filter will transform all matching `<img>` sources to proxied url with the specified parameters. See [Filter config] page for details.
 
 If the built-in image proxy does not satisfy your special needs, you can still use the `image_proxy` filter with the `external` config specified.
