@@ -314,6 +314,45 @@ In this example, the original Atom feed from `https://example.com/atom-feed.xml`
 
 It's generally recommended to use the `convert_to` filter before using `modify_post` or `modify_feed` filters, as it allows you to write your JavaScript code in a consistent manner, targeting a specific feed format. This can make your code more readable and maintainable, especially when working with feeds from various sources and formats.
 
+## `image_proxy`
+
+Rewrite image URLs to use a proxy, helping bypass image loading restrictions set by some websites.
+
+Configuration type: Object or empty object (`{}`) for default settings
+
+Properties:
+- `domains` (optional, list of strings): Domains to apply the proxy to. Supports globbing.
+- `selector` (optional, string): CSS selector for image tags to rewrite (default: "img").
+- `proxy` (optional, string): Proxy to use for fetching images (e.g., "socks5://localhost:9150").
+- `referer` (optional, string): Referer header for image requests. Options: "none", "image_url", "image_url_domain", or a custom string.
+- `user_agent` (optional, string): User-Agent header for image requests. Options: "none", "transparent", or a custom string.
+- `external` (optional, object): Use an external proxy service instead of the built-in one.
+  - `base` (required, string): Base URL of the external proxy service.
+  - `urlencode` (optional, boolean): Whether to URL-encode the image URLs.
+
+For more detailed configuration and usage information, refer to the full [[Image proxy]] documentation.
+
+Examples:
+
+```yaml
+# Use default settings
+- image_proxy: {}
+
+# Internal proxy with custom settings
+- image_proxy:
+    domains:
+      - "*.example.com"
+    selector: "img.proxy-me"
+    referer: image_url_domain
+    user_agent: "Custom User Agent String"
+
+# External proxy
+- image_proxy:
+    external:
+      base: "https://external-proxy.example.com/proxy?url="
+      urlencode: true
+```
+
 ## `note`
 
 The `note` filter is a special filter that has no effect on the feed or its articles. It serves only documentation purposes, allowing you to add notes or comments to your filter configuration.
