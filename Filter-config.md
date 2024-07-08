@@ -353,6 +353,28 @@ Examples:
       urlencode: true
 ```
 
+## `magnet`
+
+Find magnet links in the body of entries and save them in the enclosure (RSS) or link (Atom). The resulting feed can be used in a torrent client.
+
+Configuration type: Object or empty object (`{}`) for default settings
+
+Properties:
+- `info_hash` (optional, boolean): Match any `[a-fA-F0-9]{40}` or `[a-fA-F0-9]{68}` as the info hash and construct a magnet link (default: false).
+- `override_existing` (optional, boolean): Whether to override existing magnet links in the enclosure/link (default: false).
+
+Example:
+
+```yaml
+# Use default settings
+- magnet: {}
+
+# Custom configuration
+- magnet:
+    info_hash: true
+    override_existing: true
+```
+
 ## `note`
 
 The `note` filter is a special filter that has no effect on the feed or its articles. It serves only documentation purposes, allowing you to add notes or comments to your filter configuration.
