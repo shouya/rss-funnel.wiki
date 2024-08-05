@@ -89,7 +89,7 @@ The source can be written in three formats:
 
 The URL can point to a feed source in rss and atom format. But it can also point to a HTML page, in which case, a feed will be generated with the page's body as the only post, allowing for future customization with filters.
 
-Please note that the source can be unspecified in the config to enable dynamic source on this endpoint. In which case, the source must be dynamically specified in the endpoint like `/endpoint.xml?source=https://website.com/rss.xml` for the endpoint to function.
+Please note that the source can be omitted in the config to enable dynamic source on this endpoint. In which case, the source must be dynamically specified in the endpoint like `/endpoint.xml?source=https://website.com/rss.xml` for the endpoint to function.
 
 With a templated source defined, you can request the endpoint like `/endpoint.xml?NAME=value` to fill the placeholders with specific values. See https://github.com/shouya/rss-funnel/pull/139 for more examples.
 
