@@ -99,11 +99,11 @@ For simple matching of non-regex keywords across any fields, users can directly 
       - blockchain
     - discard: openai
     - keep_only:
-      field: title
-      matches:
-        - '^Show HN:'
-        - '^Ask HN:'
-      case_sensitive: true
+        field: title
+        matches:
+          - '^Show HN:'
+          - '^Ask HN:'
+        case_sensitive: true
 ```
 
 This example demonstrates discarding posts containing the keywords "crypto" and "blockchain" while keeping only those with titles starts with "Show HN:" or "Ask HN:".
