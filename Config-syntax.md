@@ -72,7 +72,7 @@ The `source` is a configuration data structure that holds a future feed. This co
 - In the `source` field inside the endpoint's configuration.
 - In the `merge` filter, either implicitly as the configuration's value or via a `source` field. For the `merge` filter, you can specify multiple sources in an array, and they will be fetched in parallel.
 
-The source can be written in three formats:
+The source can be written in the following formats:
 
 1. An absolute URL to the RSS source, e.g., `source: https://example.com/feed.xml`.
 2. A relative URL, starting with a forward slash `/`, that refers to another endpoint on the instance, e.g., `source: /another-endpoint.xml?source=https://example.com/feed.xml`.
@@ -86,10 +86,9 @@ The source can be written in three formats:
    - `placeholders` (object, key: placeholder name, value: placeholder config)
       + `default`: (optional, string) The default value for the placeholder if unspecified in endpoint request.
       + `validation`: (optional, string) A regular expression to validate against.
+5. `source` field omitted, In which case, the source must be dynamically specified in the endpoint like `/endpoint.xml?source=https://website.com/rss.xml` for the endpoint to function. Security implication: any one with access to the endpoint can specify an arbitrary url to fetch, potentially causing the leak of private LAN-only resources, or be used for DDoS purposes.
 
 The URL can point to a feed source in rss and atom format. But it can also point to a HTML page, in which case, a feed will be generated with the page's body as the only post, allowing for future customization with filters.
-
-Please note that the source can be omitted in the config to enable dynamic source on this endpoint. In which case, the source must be dynamically specified in the endpoint like `/endpoint.xml?source=https://website.com/rss.xml` for the endpoint to function.
 
 With a templated source defined, you can request the endpoint like `/endpoint.xml?NAME=value` to fill the placeholders with specific values. See https://github.com/shouya/rss-funnel/pull/139 for more examples.
 
